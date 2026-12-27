@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| StructuredPruning | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.714 mean over 10 seeds (range 0.653 - 0.751) |
+| StructuredPruning | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.714 mean over 12 seeds (range 0.653 - 0.751) |
 
 ## Method
 
@@ -30,6 +30,8 @@ Paper: Li et al., Pruning Filters for Efficient ConvNets, ICLR 2017 (arXiv:1608.
 | prune_l1_30_s784 | 784 | pass | mAP50_FL36_36cls | 0.735 | 0.876 -> 0.705 | 0.28 | map50_base=0.605, map50_pruned_no_ft=0.004, params_after=11131705, sec_per_epoch=97.100, peak_vram_gb=0.830 |
 | prune_l1_30_s785 | 785 | pass | mAP50_FL36_36cls | 0.653 | 1.005 -> 0.793 | 0.28 | map50_base=0.450, map50_pruned_no_ft=0.022, params_after=11131705, sec_per_epoch=97.500, peak_vram_gb=0.830 |
 | prune_l1_30_s786 | 786 | pass | mAP50_FL36_36cls | 0.729 | 0.850 -> 0.680 | 0.28 | map50_base=0.610, map50_pruned_no_ft=0.024, params_after=11131705, sec_per_epoch=97.000, peak_vram_gb=0.830 |
+| prune_l1_30_s787 | 787 | pass | mAP50_FL36_36cls | 0.718 | 0.918 -> 0.725 | 0.28 | map50_base=0.588, map50_pruned_no_ft=0.001, params_after=11131705, sec_per_epoch=97.100, peak_vram_gb=0.830 |
+| prune_l1_30_s788 | 788 | pass | mAP50_FL36_36cls | 0.707 | 0.917 -> 0.729 | 0.28 | map50_base=0.588, map50_pruned_no_ft=0.002, params_after=11131705, sec_per_epoch=96.000, peak_vram_gb=0.830 |
 
 Reference - fp32 reference:
 
@@ -46,6 +48,7 @@ Reference - fp32 reference:
 | base_fp32_s785 | 785 | pass | mAP50_FL36_36cls | 0.450 | 7.577 -> 1.039 | 0.87 | sec_per_epoch=103.300, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s786 | 786 | pass | mAP50_FL36_36cls | 0.610 | 7.803 -> 0.861 | 0.86 | sec_per_epoch=102.300, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s787 | 787 | pass | mAP50_FL36_36cls | 0.588 | 7.635 -> 0.921 | 0.85 | sec_per_epoch=101.900, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s788 | 788 | pass | mAP50_FL36_36cls | 0.588 | 7.967 -> 0.929 | 0.86 | sec_per_epoch=102.000, peak_vram_gb=0.840, params=14434489 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
